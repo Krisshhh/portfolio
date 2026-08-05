@@ -7,10 +7,17 @@ import Skills from "@/components/Skills";
 import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import EmbeddingField from "@/components/EmbeddingField";
 
 export default function Home() {
   return (
     <div className="grain relative">
+      {/* Fixed to the viewport so the retrieval field stays put behind every section as you scroll. */}
+      <div className="fixed inset-0 -z-10 overflow-hidden">
+        <EmbeddingField />
+        <div className="absolute inset-0 bg-ink-900/60" />
+      </div>
+
       <Nav />
       <SectionRail />
       <main>

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import EmbeddingField from "./EmbeddingField";
 import { profile } from "@/lib/content";
 import { scrollToId } from "@/lib/scroll";
 
@@ -31,13 +30,8 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-[100svh] items-center overflow-hidden pt-20"
     >
-      {/* Signature: live embedding-space retrieval canvas */}
-      <div className="absolute inset-0">
-        <EmbeddingField />
-        {/* Vignette so text stays readable over the field */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ink-900/40 via-ink-900/10 to-ink-900" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-900/70 via-transparent to-transparent" />
-      </div>
+      {/* Extra local contrast for the headline, layered over the page-wide field. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-ink-900/60 via-transparent to-transparent" />
 
       <motion.div
         variants={container}
