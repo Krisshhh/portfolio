@@ -160,9 +160,33 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+export type Achievement = {
+  label: string;
+  description: string;
+};
+
+export const achievements: Achievement[] = [
+  {
+    label: "SIH 2024, Finalist",
+    description:
+      "Ranked in the top 3 of over 1,000 teams at Smart India Hackathon 2024, building a full-stack AR-based hardware inventory system for the Madhya Pradesh Police.",
+  },
+  {
+    label: "Codeforces, Specialist",
+    description:
+      "Rated Specialist on Codeforces with a rating of 1,412, built through consistent competitive programming practice.",
+  },
+  {
+    label: "AWS Certified Cloud Practitioner",
+    description:
+      "Completed the AWS Certified Cloud Practitioner course on Udemy, covering core cloud concepts and AWS services.",
+  },
+];
+
 export const navLinks = [
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "skills", label: "Skills" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
