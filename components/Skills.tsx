@@ -10,7 +10,7 @@ export default function Skills() {
       <div className="shell">
         <SectionHeader
           eyebrow="Capabilities"
-          index="/ 03"
+          index="/ 04"
           title="What I reach for, by discipline."
         />
 

@@ -37,6 +37,39 @@ export const about = {
   ],
 };
 
+export type Service = {
+  index: string;
+  title: string;
+  description: string;
+};
+
+export const services: Service[] = [
+  {
+    index: "01",
+    title: "Full-Stack Web Applications",
+    description:
+      "End-to-end web apps: React or Next.js frontends, Node.js or Django backends, and a database like PostgreSQL or MongoDB, built and deployed as one working product.",
+  },
+  {
+    index: "02",
+    title: "AI & RAG Integration",
+    description:
+      "Retrieval-augmented chatbots and search: embeddings, vector databases, and LLM-powered features that answer from your actual content instead of generic responses.",
+  },
+  {
+    index: "03",
+    title: "Secure Backend & APIs",
+    description:
+      "Authentication, encryption, and role-based access done right: JWT auth, OTP verification, and REST APIs built to hold up under real traffic.",
+  },
+  {
+    index: "04",
+    title: "Cloud Deployment & DevOps",
+    description:
+      "Getting your app live and keeping it up: AWS or GCP deployment, Docker containers, CI/CD pipelines, and monitoring integrations with tools like Splunk and Datadog.",
+  },
+];
+
 export type Project = {
   index: string;
   name: string;
@@ -185,6 +218,7 @@ export const achievements: Achievement[] = [
 
 export const navLinks = [
   { id: "about", label: "About" },
+  { id: "services", label: "Services" },
   { id: "work", label: "Work" },
   { id: "skills", label: "Skills" },
   { id: "achievements", label: "Achievements" },

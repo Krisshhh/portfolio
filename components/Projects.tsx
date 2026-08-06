@@ -79,7 +79,7 @@ export default function Projects() {
       <div className="shell">
         <SectionHeader
           eyebrow="Selected work"
-          index="/ 02"
+          index="/ 03"
           title="Four systems, shipped end to end."
         />
 

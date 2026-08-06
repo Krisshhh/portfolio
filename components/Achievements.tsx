@@ -53,7 +53,7 @@ export default function Achievements() {
   return (
     <section id="achievements" className="scroll-mt-24 py-28 sm:py-36">
       <div className="shell">
-        <SectionHeader eyebrow="Achievements" index="/ 04" title="A few markers along the way." />
+        <SectionHeader eyebrow="Achievements" index="/ 05" title="A few markers along the way." />
 
         <div className="mt-16 grid gap-6 sm:grid-cols-3">
           {achievements.map((a, i) => {

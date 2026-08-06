@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import SectionRail from "@/components/SectionRail";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Services from "@/components/Services";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Achievements from "@/components/Achievements";
@@ -23,6 +24,7 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Services />
         <Projects />
         <Skills />
         <Achievements />
