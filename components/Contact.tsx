@@ -67,7 +67,7 @@ export default function Contact() {
       <div className="shell">
         <SectionHeader
           eyebrow="Contact"
-          index="/ 06"
+          index="/ 05"
           title="Have a system worth building? Let's talk."
         />
 

@@ -1,61 +1,87 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import { services } from "@/lib/content";
 
-function StackIcon() {
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+function BrowserIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 text-amber" fill="none" aria-hidden="true">
-      <path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-      <path d="M4 12l8 4.5 8-4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M4 16.5l8 4.5 8-4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M3 9h18" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="6" cy="7" r="0.6" fill="currentColor" />
+      <circle cx="8.4" cy="7" r="0.6" fill="currentColor" />
+      <path
+        d="M9.5 13.2l-2.2 2.2 2.2 2.2M14.5 13.2l2.2 2.2-2.2 2.2"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-function NodesIcon() {
+function RetrievalIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 text-amber" fill="none" aria-hidden="true">
-      <path d="M6 7l6 4 6-4M6 17l6-4 6 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="6" cy="7" r="1.6" fill="currentColor" />
-      <circle cx="18" cy="7" r="1.6" fill="currentColor" />
-      <circle cx="12" cy="11" r="1.6" fill="currentColor" />
-      <circle cx="6" cy="17" r="1.6" fill="currentColor" />
-      <circle cx="18" cy="17" r="1.6" fill="currentColor" />
+    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
+      <path
+        d="M6.4 7.2L10.4 10.4M17.6 7.2L13.6 10.4M6.4 16.8L10.4 13.6M17.6 16.8L13.6 13.6"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="12" r="2.3" fill="currentColor" />
+      <circle cx="5" cy="6" r="1.6" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="19" cy="6" r="1.6" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="5" cy="18" r="1.6" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="19" cy="18" r="1.6" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }
 
 function ShieldIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 text-amber" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
       <path
-        d="M12 3.5l7 2.6v5.4c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V6.1l7-2.6z"
+        d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6l7-3z"
         stroke="currentColor"
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M9 12l2.2 2.2L15.5 9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M9 12.2l2.1 2.1L15.5 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function CloudUploadIcon() {
+function DeployIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6 text-amber" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
       <path
-        d="M7.5 17a4 4 0 0 1-.5-7.97A5 5 0 0 1 16.6 7.1 3.5 3.5 0 0 1 16 14H7.5z"
+        d="M7 17a4 4 0 0 1-.6-7.96 5 5 0 0 1 9.7-1.98A3.5 3.5 0 0 1 15.7 14H7z"
         stroke="currentColor"
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M12 12v6M9.5 15.5L12 13l2.5 2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M12 11v6.5M9.3 15l2.7-2.7 2.7 2.7"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-const ICONS = [StackIcon, NodesIcon, ShieldIcon, CloudUploadIcon];
+const ICONS = [BrowserIcon, RetrievalIcon, ShieldIcon, DeployIcon];
 
 export default function Services() {
+  const reduce = useReducedMotion();
+
   return (
     <section id="services" className="scroll-mt-24 py-28 sm:py-36">
       <div className="shell">
@@ -63,21 +89,25 @@ export default function Services() {
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2">
           {services.map((s, i) => {
-            const Icon = ICONS[i] ?? StackIcon;
+            const Icon = ICONS[i] ?? BrowserIcon;
             return (
               <Reveal key={s.title} delay={i * 0.06} className="h-full">
-                <div className="h-full rounded-lg border border-line bg-ink-800 p-6 sm:p-7">
+                <motion.div
+                  whileHover={reduce ? undefined : { scale: 1.03, y: -4 }}
+                  transition={{ duration: 0.3, ease: EASE }}
+                  className="group h-full rounded-lg border border-line bg-ink-800 p-6 transition-[border-color,box-shadow] duration-300 hover:border-amber/50 hover:shadow-[0_20px_45px_-25px_rgba(232,130,60,0.55)] sm:p-7"
+                >
                   <div className="flex items-center gap-4">
-                    <Icon />
+                    <div className="transition-transform duration-300 group-hover:scale-110">
+                      <Icon />
+                    </div>
                     <span className="font-mono text-xs text-bone-faint">{s.index}</span>
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-semibold tracking-tightest text-bone sm:text-2xl">
+                  <h3 className="mt-4 font-display text-xl font-semibold tracking-tightest text-bone transition-colors duration-300 group-hover:text-amber-bright sm:text-2xl">
                     {s.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-bone-dim sm:text-base">
-                    {s.description}
-                  </p>
-                </div>
+                  <p className="mt-2 text-sm leading-relaxed text-bone-dim sm:text-base">{s.description}</p>
+                </motion.div>
               </Reveal>
             );
           })}

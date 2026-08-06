@@ -221,6 +221,7 @@ export const navLinks = [
   { id: "services", label: "Services" },
   { id: "work", label: "Work" },
   { id: "skills", label: "Skills" },
-  { id: "achievements", label: "Achievements" },
+  // Achievements is on hold for now; re-add once the section is back on the page.
+  // { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];

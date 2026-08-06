@@ -5,7 +5,8 @@ import About from "@/components/About";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
-import Achievements from "@/components/Achievements";
+// Achievements section is on hold for now; component is kept as is for later use.
+// import Achievements from "@/components/Achievements";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import EmbeddingField from "@/components/EmbeddingField";
@@ -27,7 +28,7 @@ export default function Home() {
         <Services />
         <Projects />
         <Skills />
-        <Achievements />
+        {/* <Achievements /> */}
         <Contact />
       </main>
       <Footer />
