@@ -8,6 +8,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Dedicated breakpoint for the nav's desktop/mobile switch (825x1028 and
+        // below gets the mobile hamburger treatment). Scoped so it doesn't shift
+        // the default `md` breakpoint used by other layouts across the site.
+        "nav-desktop": "826px",
+      },
       colors: {
         ink: {
           900: "#0B100E", // page: near-black with a green-teal undertone

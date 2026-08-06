@@ -7,12 +7,24 @@ import { scrollToId } from "@/lib/scroll";
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0 }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
@@ -37,7 +49,7 @@ export default function Nav() {
           <span className="tracking-wide">krish_lakhani</span>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-9 nav-desktop:flex" aria-label="Primary">
           {navLinks.map((l) => (
             <a
               key={l.id}
@@ -58,37 +70,51 @@ export default function Nav() {
           </a>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          <div className="space-y-1.5">
-            <span
-              className={`block h-px w-6 bg-bone transition-transform duration-300 ${
-                open ? "translate-y-[7px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`block h-px w-6 bg-bone transition-opacity duration-300 ${
-                open ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block h-px w-6 bg-bone transition-transform duration-300 ${
-                open ? "-translate-y-[7px] -rotate-45" : ""
-              }`}
-            />
-          </div>
-        </button>
+        {/* Mobile-only: quick resume access while on the hero; folds into the menu once you scroll past it. */}
+        <div className="flex items-center gap-3 nav-desktop:hidden">
+          {heroVisible && (
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-amber/40 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-amber transition-colors hover:bg-amber hover:text-ink-900"
+            >
+              Resume
+            </a>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-9 w-9 items-center justify-center"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            <div className="space-y-1.5">
+              <span
+                className={`block h-px w-6 bg-bone transition-transform duration-300 ${
+                  open ? "translate-y-[7px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`block h-px w-6 bg-bone transition-opacity duration-300 ${
+                  open ? "opacity-0" : ""
+                }`}
+              />
+              <span
+                className={`block h-px w-6 bg-bone transition-transform duration-300 ${
+                  open ? "-translate-y-[7px] -rotate-45" : ""
+                }`}
+              />
+            </div>
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-line bg-ink-900/95 backdrop-blur-md transition-[max-height] duration-300 md:hidden ${
-          open ? "max-h-80 border-t" : "max-h-0"
+        className={`overflow-hidden border-line bg-ink-900/95 backdrop-blur-md transition-[max-height] duration-300 nav-desktop:hidden ${
+          open ? "max-h-96 border-t" : "max-h-0"
         }`}
       >
         <nav className="shell flex flex-col gap-1 py-4" aria-label="Mobile">
@@ -106,6 +132,16 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-3 py-3 font-mono text-sm uppercase tracking-[0.2em] text-amber transition-colors hover:text-amber-bright"
+          >
+            <span className="text-amber/60">→</span>
+            View resume
+          </a>
         </nav>
       </div>
     </header>
