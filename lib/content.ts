@@ -8,11 +8,7 @@ export const profile = {
     "I build full-stack products and the AI systems that power them, from RAG pipelines to cloud-integrated backends, shipped end to end.",
   location: "Ahmedabad, India",
   email: "work.krishlakhani@gmail.com",
-  whatsapp: {
-    display: "+91 63544 35618",
-    // wa.me needs the number in international format with no symbols.
-    href: "https://wa.me/916354435618",
-  },
+  resumeUrl: "https://drive.google.com/uc?export=download&id=1K74oivdWhlLZj4djZ2AUDOU1NaSdaJKu",
   github: {
     display: "github.com/Krisshhh",
     href: "https://github.com/Krisshhh",

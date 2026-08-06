@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { navLinks } from "@/lib/content";
+import { navLinks, profile } from "@/lib/content";
 import { scrollToId } from "@/lib/scroll";
 
 export default function Nav() {
@@ -49,11 +49,12 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, "contact")}
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full border border-amber/40 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.22em] text-amber transition-colors hover:bg-amber hover:text-ink-900"
           >
-            Get in touch
+            View resume
           </a>
         </nav>
 

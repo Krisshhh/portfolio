@@ -83,7 +83,7 @@ export default function Projects() {
           title="Four systems, shipped end to end."
         />
 
-        <div className="mt-16 divide-y divide-line">
+        <div className="mt-16">
           {projects.map((p, i) => (
             <CaseStudy key={p.name} project={p} flip={i % 2 === 1} />
           ))}

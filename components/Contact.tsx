@@ -26,7 +26,7 @@ export default function Contact() {
     if (!WEB3FORMS_KEY) {
       setStatus("error");
       setErrorMsg(
-        "Form isn't configured yet: the access key is missing. Reach me on WhatsApp or email meanwhile."
+        "Form isn't configured yet: the access key is missing. Reach me by email meanwhile."
       );
       return;
     }
@@ -52,7 +52,7 @@ export default function Contact() {
     } catch {
       setStatus("error");
       setErrorMsg(
-        "Couldn't reach the server. Check your connection, or message me on WhatsApp."
+        "Couldn't reach the server. Check your connection, or reach me directly by email."
       );
     }
   }
@@ -167,31 +167,16 @@ export default function Contact() {
               </p>
 
               <a
-                href={profile.whatsapp.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${profile.email}`}
                 className="mt-5 flex items-center justify-between gap-3 rounded-lg border border-amber/40 px-5 py-4 transition-colors hover:bg-amber hover:text-ink-900"
               >
                 <span className="font-mono text-sm uppercase tracking-[0.14em]">
-                  Message on WhatsApp
+                  Email me
                 </span>
                 <span aria-hidden="true">→</span>
               </a>
 
               <dl className="mt-8 space-y-5">
-                <div>
-                  <dt className="font-mono text-xs uppercase tracking-[0.2em] text-bone-faint">
-                    Email
-                  </dt>
-                  <dd className="mt-1">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="link-underline text-bone transition-colors hover:text-amber"
-                    >
-                      {profile.email}
-                    </a>
-                  </dd>
-                </div>
                 <div>
                   <dt className="font-mono text-xs uppercase tracking-[0.2em] text-bone-faint">
                     GitHub
