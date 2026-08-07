@@ -32,3 +32,6 @@ next-env.d.ts
 
 # local tooling
 /.claude
+
+# personal notes, not for the public repo
+PROJECT_NOTES.md
