@@ -72,7 +72,7 @@ export default function Hero() {
 
         <motion.div
           variants={item}
-          className="mt-10 flex flex-wrap items-center gap-4"
+          className="mt-10 flex flex-wrap items-center gap-5"
         >
           <a
             href="#work"
@@ -93,7 +93,7 @@ export default function Hero() {
               e.preventDefault();
               scrollToId("contact");
             }}
-            className="link-underline font-mono text-sm uppercase tracking-[0.16em] text-bone-dim transition-colors hover:text-bone"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-700 px-6 py-3 font-mono text-sm uppercase tracking-[0.16em] text-bone-dim transition-colors hover:bg-ink-600 hover:text-bone"
           >
             Start a conversation
           </a>

@@ -90,7 +90,7 @@ export default function EmbeddingField() {
           const dy = nodes[i].y - nodes[j].y;
           const d = Math.hypot(dx, dy);
           if (d < NEIGH_DIST) {
-            const a = (1 - d / NEIGH_DIST) * 0.16;
+            const a = (1 - d / NEIGH_DIST) * 0.22;
             ctx.strokeStyle = `rgba(${BONE}, ${a})`;
             ctx.lineWidth = 0.6;
             ctx.beginPath();
@@ -114,7 +114,7 @@ export default function EmbeddingField() {
         .slice(0, QUERY_K);
 
       for (const { n, d } of ranked) {
-        const a = Math.max(0.12, 1 - d / 260);
+        const a = Math.max(0.18, 1 - d / 260);
         ctx.strokeStyle = `rgba(${AMBER}, ${a})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -131,7 +131,7 @@ export default function EmbeddingField() {
 
       // Draw all nodes.
       for (const n of nodes) {
-        ctx.fillStyle = `rgba(${BONE}, 0.5)`;
+        ctx.fillStyle = `rgba(${BONE}, 0.62)`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();

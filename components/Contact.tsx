@@ -26,6 +26,9 @@ type Status = "idle" | "submitting" | "success" | "error";
 // Public Web3Forms access key, read from env (see .env.example).
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
+// Rejects plain text / malformed addresses before anything gets sent.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -37,6 +40,13 @@ export default function Contact() {
 
     const form = e.currentTarget;
     const data = new FormData(form);
+
+    const email = String(data.get("email") || "").trim();
+    if (!EMAIL_PATTERN.test(email)) {
+      setStatus("error");
+      setErrorMsg("That doesn't look like a valid email address.");
+      return;
+    }
 
     // Guard: if the key is missing, fail loudly rather than silently posting.
     if (!WEB3FORMS_KEY) {
@@ -129,6 +139,8 @@ export default function Contact() {
                       name="email"
                       type="email"
                       required
+                      pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+                      title="Enter a valid email address"
                       autoComplete="email"
                       placeholder="you@company.com"
                       className={fieldClass}

@@ -7,77 +7,56 @@ import { services } from "@/lib/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function BrowserIcon() {
+// Code brackets: full-stack / software development.
+function CodeIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M3 9h18" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="6" cy="7" r="0.6" fill="currentColor" />
-      <circle cx="8.4" cy="7" r="0.6" fill="currentColor" />
-      <path
-        d="M9.5 13.2l-2.2 2.2 2.2 2.2M14.5 13.2l2.2 2.2-2.2 2.2"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 24 24" className="h-8 w-8 text-amber" fill="none" aria-hidden="true">
+      <polyline points="8 6 3 12 8 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="16 6 21 12 16 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="14" y1="4" x2="10" y2="20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
 
-function RetrievalIcon() {
+// Connected nodes: retrieval / AI network, echoing the hero's embedding field.
+function NetworkIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
-      <path
-        d="M6.4 7.2L10.4 10.4M17.6 7.2L13.6 10.4M6.4 16.8L10.4 13.6M17.6 16.8L13.6 13.6"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-      />
-      <circle cx="12" cy="12" r="2.3" fill="currentColor" />
-      <circle cx="5" cy="6" r="1.6" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="19" cy="6" r="1.6" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="5" cy="18" r="1.6" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="19" cy="18" r="1.6" stroke="currentColor" strokeWidth="1.4" />
+    <svg viewBox="0 0 24 24" className="h-8 w-8 text-amber" fill="none" aria-hidden="true">
+      <circle cx="18" cy="5" r="2.3" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="6" cy="12" r="2.3" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="18" cy="19" r="2.3" stroke="currentColor" strokeWidth="1.6" />
+      <line x1="8.1" y1="10.9" x2="15.9" y2="6.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <line x1="8.1" y1="13.1" x2="15.9" y2="17.9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
 
-function ShieldIcon() {
+// Padlock: secure backend and access control.
+function LockIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
-      <path
-        d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6l7-3z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-      <path d="M9 12.2l2.1 2.1L15.5 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" className="h-8 w-8 text-amber" fill="none" aria-hidden="true">
+      <rect x="4.5" y="11" width="15" height="10" rx="2" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="16" r="1.4" fill="currentColor" />
     </svg>
   );
 }
 
-function DeployIcon() {
+// Stacked server racks: cloud deployment and infrastructure.
+function ServerStackIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7 text-amber" fill="none" aria-hidden="true">
-      <path
-        d="M7 17a4 4 0 0 1-.6-7.96 5 5 0 0 1 9.7-1.98A3.5 3.5 0 0 1 15.7 14H7z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 11v6.5M9.3 15l2.7-2.7 2.7 2.7"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 24 24" className="h-8 w-8 text-amber" fill="none" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="4" y="14" width="16" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="7.5" cy="7" r="0.9" fill="currentColor" />
+      <circle cx="7.5" cy="17" r="0.9" fill="currentColor" />
+      <line x1="11.5" y1="7" x2="16.5" y2="7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <line x1="11.5" y1="17" x2="16.5" y2="17" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
 
-const ICONS = [BrowserIcon, RetrievalIcon, ShieldIcon, DeployIcon];
+const ICONS = [CodeIcon, NetworkIcon, LockIcon, ServerStackIcon];
 
 export default function Services() {
   const reduce = useReducedMotion();
@@ -89,7 +68,7 @@ export default function Services() {
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2">
           {services.map((s, i) => {
-            const Icon = ICONS[i] ?? BrowserIcon;
+            const Icon = ICONS[i] ?? CodeIcon;
             return (
               <Reveal key={s.title} delay={i * 0.06} className="h-full">
                 <motion.div
